@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>폰으로 보는 갈비</title>
+<meta name="claude:search" content="데스크톱 갈매기 비서 갈비의 기록을 휴대폰에서 보는 화면. PC 화면의 QR을 찍으면 남은 연차, 이번 달 초과근무, 일정, 메모가 이 기기에 옮겨진다. 예시 기록으로 미리 볼 수도 있다. 짙은 바다색 머리띠에 흰 카드. 연차 조회, 초과근무 현황, 모바일 대시보드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Pretendard;src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0d1820);--card:light-dark(#fff,#16242e);--ink:light-dark(#16263a,#e7eef4);--sub:light-dark(#566779,#9fb1c1);--line:light-dark(#e3e9ee,#243642);--acc:light-dark(#1f5c96,#7cb8ee);--warn:#c22f28;--hl:light-dark(#dcebf7,#1d3a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
+header{background:linear-gradient(160deg,#152a40,#24496a 55%,#2f6f86);color:#fff;padding:18px 18px 74px;position:relative;overflow:hidden}
+header svg.gull{position:absolute;right:-8px;bottom:34px;width:112px;opacity:.95}
+.top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;opacity:.9}
+h1{margin:14px 0 2px;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+#sync{font-size:13px;opacity:.85;margin:6px 0 0;max-width:62%}
+#sync button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:999px;font:inherit;font-size:13px;padding:4px 10px;margin-left:6px;cursor:pointer;min-height:30px}
+main{max-width:640px;margin:-56px auto 0;padding:0 14px 40px;position:relative}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;margin-bottom:12px}
+.fig{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px #0f22362a}
+.fig span{font-size:13px;color:var(--sub);display:block}
+.fig b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig b small{font-size:17px;font-weight:600;margin-left:2px}
+.fig i{font-style:normal;font-size:13px;color:var(--acc);font-weight:600;display:block;margin-top:2px}
+section{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-size:13px;color:var(--sub);font-weight:500}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:first-of-type{border-top:0}
+.row time{font-size:18px;font-weight:700}
+.row em{font-style:normal;font-size:13px;color:var(--sub)}
+.row.past{color:var(--sub)}.row.past time{font-weight:500}
+.row.next{background:var(--hl);border-radius:12px;padding:0 10px;margin:2px -10px;border-top-color:transparent}
+.day{font-size:13px;font-weight:700;color:var(--acc);margin:10px 0 2px}
+.empty{color:var(--sub);font-size:15px;margin:4px 0}
+.goal{background:var(--hl);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.goal b{font-size:20px}
+.memo{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
+.memo.pin{border-color:var(--acc)}
+.memo h3{margin:0 0 4px;font-size:15px}
+.memo small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.memo img{display:block;max-width:100%;max-height:220px;border-radius:8px;margin:6px 0}
+.memo .ck{display:block}.memo .ck.done{color:var(--sub);text-decoration:line-through}
+.tag{font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.ot{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;min-height:40px;align-items:center;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.ot:first-of-type{border-top:0}.ot b{font-weight:600}.ot em{font-style:normal;color:var(--sub);font-size:13px}
+#state{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;font-size:15px}
+#state[hidden],[hidden]{display:none!important}
+.demotag{background:#ffe48a;color:#3a2a00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;margin:0 0 12px;box-shadow:0 8px 24px #0f22362a}
+#state .go{margin-top:12px;width:100%;min-height:46px;border:0;border-radius:12px;background:#16263a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#state h2{display:block}
+#state ol{padding-left:20px;margin:8px 0 0}#state li{margin:4px 0}
+#state code{font-size:13px;background:var(--hl);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+button:focus-visible{outline:3px solid #ffc56e;outline-offset:2px}
+@media(max-width:360px){.figs{grid-template-columns:1fr}h1{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.fig,section{animation:up .35s ease-out both}}@keyframes up{from{opacity:0;transform:translateY(6px)}}
+.scan{display:flex;align-items:center;justify-content:center;position:relative;min-height:52px;margin-bottom:12px;border-radius:16px;background:#ffc56e;color:#16263a;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 24px #0f22362a}.scan input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.scan:focus-within{outline:3px solid #ffc56e;outline-offset:3px}
+#wipe{display:block;margin:4px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:var(--sub);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.row.pl{grid-template-columns:62px minmax(0,1fr);padding:7px 0;white-space:normal}.row .sub{display:block}
+</style></head><body>
+<header>
+<h1 id="today">오늘</h1>
+<p id="sync">아직 옮겨 온 기록이 없어요 <button id="demo" type="button">예시 보기</button></p>
+<svg class="gull" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#3a2036" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><g fill="none" stroke="#e8842c" stroke-width="6"><path d="M88 160v28h13"/><path d="M110 160v28h13"/></g><path fill="#5d5a72" d="M52 128 12 142l14 6-8 9 44-6z"/><path fill="#fff" d="M70 58C70 22 134 18 138 58c2 22 12 40 10 66-3 34-34 42-58 40-32-2-48-24-38-50 6-16 18-30 18-56z"/><path fill="#ffb52e" d="M134 56q30 2 34 14-2 7-10 5-14 2-26-3z"/><circle cx="118" cy="52" r="5" fill="#3a2036" stroke="none"/><circle cx="120" cy="50" r="1.7" fill="#fff" stroke="none"/><ellipse cx="110" cy="68" rx="7" ry="4" fill="#f7a99b" stroke="none"/><path fill="#fff" d="M88 88l28 6 24-8-4 12-20 0-26 1z"/><path fill="#2a6fb0" d="M111 95h12l-3 9 7 30-10 11-9-11 6-30z"/><path fill="#9aa3b8" d="M88 100c-26 0-44 18-52 44 18 6 48 0 60-24 4-10 0-20-8-20z"/></g></svg>
+</header>
+<main>
+<p id="demoTag" class="demotag" hidden>예시 화면이에요. 진짜 기록이 아니라 화면이 어떻게 보이는지 보여 드리는 예시예요.</p>
+<label class="scan"><input id="cam" type="file" accept="image/*">QR 찍기</label>
+<div id="state" hidden></div>
+<div class="figs">
+<div class="fig"><span>남은 연차</span><b id="lv">–</b><i id="lvn"></i></div>
+<div class="fig"><span id="otl">이번 달 초과근무</span><b id="ott">–</b><i id="otn"></i></div>
+</div>
+<div class="goal" id="goal" hidden></div>
+<section><h2>오늘 일정 <small id="tdn"></small></h2><div id="tdl"><p class="empty">QR을 찍으면 보여요</p></div></section>
+<section><h2>메모 <small id="mmn"></small></h2><div id="mml"><p class="empty">QR을 찍으면 보여요</p></div></section>
+<section><h2>이번 달 초과근무 내역 <small id="otc"></small></h2><div id="otlst"><p class="empty">QR을 찍으면 보여요</p></div></section>
+<button id="wipe" type="button" hidden>이 폰에 남은 기록 지우기</button>
+</main>
+<script src="jsqr.js"></script>
+<script src="fflate.js"></script>
+<script>
+// 초과근무 계산: PC 갈비와 같은 기준(평일 9시 전·18시 뒤를 더해 식사 1시간 빼기, 주말·공휴일은 전부)
+const OT=(()=>{const mins=v=>{const[h,m]=v.split(':').map(Number);return h*60+m},hm=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const gross=e=>{if(e.m!=null)return e.m;if(!e.s||!e.e)return 0;const n=mins(e.e)-mins(e.s);return n<0?n+1440:n},worked=e=>Math.max(0,gross(e)-(e.x||0));
+const total=(o,ym)=>(o.base?.[ym]||0)+o.list.filter(e=>e.d.startsWith(ym)).reduce((a,e)=>a+worked(e),0);
+const IN=540,OUT=1080,off=(d,hol)=>hol||[0,6].includes(new Date(d+'T12:00').getDay());
+const calc=(d,s,T,hol)=>{if(off(d,hol))return{m:Math.max(0,T-s),x:0,am:0,pm:0,off:true};const am=Math.max(0,Math.min(T,IN)-s),pm=Math.max(0,T-Math.max(OUT,s)),m=am+pm;return{m,x:60,am,pm,off:false}};
+const goal=(o,e,more=0)=>{const t=total(o,e.d.slice(0,7)),need=60-t%60+more*60,a=mins(e.s);let T=a+1;for(;T<a+2880;T++){const p=calc(e.d,a,T,e.hol);if(p.m-p.x>=need)break}const p=calc(e.d,a,T,e.hol);return{hours:Math.floor(t/60)+1+more,need,at:hm(T),next:T>=1440,x:p.x,off:p.off}};
+const plan=(d,s,e,hol)=>{const a=mins(s),b=mins(e);return calc(d,a,b<=a?b+1440:b,hol)};
+return{off,gross,worked,total,goal,plan}})();
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const W='일월화수목금토';
+const onDay=(q,d)=>q.rep==='date'?q.date===ymd(d):q.rep==='week'?(q.days||[1,2,3,4,5]).includes(d.getDay()):q.rep==='month'?d.getDate()===Math.min(q.mday,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()):true;
+const daily=q=>{const s=new Set(q.days||[1,2,3,4,5]);return [1,2,3,4,5].every(x=>s.has(x))};
+const dur=n=>n<=0?'0분':[n>59&&Math.floor(n/60)+'시간',n%60&&n%60+'분'].filter(Boolean).join(' ');
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const when=ms=>{const d=new Date(ms),n=new Date();const same=ymd(d)===ymd(n);return (same?'오늘 ':(d.getMonth()+1)+'월 '+d.getDate()+'일 ')+p2(d.getHours())+':'+p2(d.getMinutes())};
+// 일정표 캡처에서 읽은 글자: 날짜별로 묶어 시각, 일정명, 장소로 보여 준다. 모양이 다르면 그대로 적는다
+const plan=t=>{const o=[];let day='';for(const line of String(t).split('\n')){if(!line.trim())continue;const g=k=>line.match(new RegExp('(?:^|, )'+k+'-(.*?)(?=, (?:일정명|장소|주관|비고)-|$)'))?.[1]||'',w=line.match(/^일정-(\d+월)(\d+일)([일월화수목금토]요일)\s*(.*?)(?=, (?:일정명|장소|주관|비고)-|$)/),nm=g('일정명');if(!nm){o.push(el('div','',line));continue}const d=w?`${w[1]} ${w[2]} ${w[3]}`:'',tm=w?w[4]:g('일정');if(d&&d!==day){day=d;o.push(el('div','day',d))}const r=el('div','row pl'),n=el('span','',nm),s=[g('장소'),g('주관'),g('비고')].filter(Boolean).join(' · ');if(s)n.append(el('em','sub',s));r.append(el('time','',tm),n);o.push(r)}return o};
+let DEMO=false,REAL=false;
+const setState=(title,lines,list,btn)=>{const s=$('state');s.replaceChildren();if(!title||DEMO){s.hidden=true;return}s.hidden=false;s.append(el('h2','',title));for(const l of lines||[])s.append(el('p','',l));if(list){const o=el('ol');for(const l of list){const li=el('li');for(const part of l)li.append(typeof part==='string'?part:el('code','',part.c));o.append(li)}s.append(o)}if(btn){const b=el('button','go',btn[0]);b.type='button';b.onclick=btn[1];s.append(b)}};
+const setSync=t=>{$('sync').firstChild.textContent=(DEMO?'예시 기록으로 보는 중이에요':t)+' '};
+
+function today(){const d=new Date();$('today').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]+'요일'}
+today();
+
+let CFG=null,SAVED=0;
+// 예시 기록: 화면 모양을 보여 주기 위한 지어낸 값. QR을 찍으면 진짜 기록으로 바뀐다
+function sampleOT(n,T){const y=n.getFullYear(),mo=n.getMonth(),L=[];const wk=[],we=[];for(let d=n.getDate()-1;d>=1&&(wk.length<2||we.length<1);d--){const x=new Date(y,mo,d),s=ymd(x);if([0,6].includes(x.getDay())){if(!we.length)we.push(s)}else if(wk.length<2)wk.push(s)}
+ const add=(id,d,s,e,hol)=>L.push({id,d,s,e,...(hol?{hol:true}:{}),...OT.plan(d,s,e,hol)});
+ if(wk[0])add('o1',wk[0],'07:30','20:00');if(wk[1])add('o3',wk[1],'08:00','21:30');
+ if(we[0])add('o2',we[0],'09:00','15:00');else if(wk.length)add('o2',T,'09:00','09:00',false);
+ L.push({id:'o4',d:T,s:'07:10'});return L.filter(e=>!(e.s===e.e))}
+function sampleCfg(){const n=new Date(),T=ymd(n),y=n.getFullYear(),mo=n.getMonth(),dd=n.getDate(),dk=k=>ymd(new Date(y,mo,Math.max(1,dd-k))),ahead=k=>{const d=new Date(n);d.setDate(d.getDate()+k);return d};
+ const id=k=>'m'+(Date.now()-k*36e5);
+ return{leave:12.5,leaveN:21,leaveY:y,
+  items:[{id:'lunch',name:'점심',time:'12:20'},{id:'off',name:'퇴근',time:'18:00'},{id:'s1',name:'주간 업무 회의',time:'10:00',rep:'date',date:T},{id:'s2',name:'시정 홍보영상 촬영',time:'14:00',rep:'date',date:T},
+   {id:'s3',name:'시장 동정 촬영',time:'15:30',rep:'date',date:ymd(ahead(2))},{id:'s4',name:'영상자료 대장 정리',time:'16:00',rep:'month',mday:ahead(4).getDate()},{id:'s5',name:'편집본 검수',time:'11:00',rep:'date',date:ymd(ahead(6))}],
+  ot:{base:{},list:sampleOT(n,T)},
+  memos:[{id:id(3),top:'오늘 할 일',text:'드론 배터리 충전\n촬영 동선 확인\n자막 초안 보내기',check:true,done:[0],pin:true},{id:id(26),text:'다음 주 촬영 장비 목록 정리하기'},{id:id(50),top:'회의 일정표',text:'',img:true}]}}
+function showDemo(on){DEMO=on&&!REAL;$('demoTag').hidden=!DEMO;$('demo').textContent=DEMO?'예시 끄기':'예시 보기';$('demo').hidden=REAL;
+ if(DEMO){CFG=sampleCfg();SAVED=Date.now();$('state').hidden=true;render()}else if(!REAL){CFG=null;clearView();start()}}
+function clearView(){for(const k of['lv','ott'])$(k).replaceChildren('–');for(const k of['lvn','otn','tdn','mmn','otc'])$(k).textContent='';$('goal').hidden=true;for(const k of['tdl','mml','otlst'])$(k).replaceChildren(el('p','empty','QR을 찍으면 보여요'))}
+function render(){if(!CFG)return;today();const C=CFG,now=new Date(),nowMs=+now,ym=ymd(now).slice(0,7);
+ // 연차: 해가 바뀌었으면 PC처럼 정해 둔 개수로 다시 시작
+ let lv=C.leave,lvNote='';const y=now.getFullYear();
+ if(C.leaveY&&y>C.leaveY){lv=C.leaveN??21;lvNote='새해라 '+lv+'일로 다시 시작했어요'}
+ $('lv').replaceChildren(lv==null?'–':String(lv));if(lv!=null)$('lv').append(el('small','','일'));
+ $('lvn').textContent=lv==null?'leave'in C?'PC 갈비에서 아직 안 넣었어요':'아직 옮기지 않았어요':lvNote||('한 해 '+(C.leaveN??21)+'일 기준');
+ // 초과근무
+ const o={list:[],base:{},...(C.ot||{})};o.list=(o.list||[]).filter(e=>e&&e.d);
+ const t=OT.total(o,ym),h=Math.floor(t/60),m=t%60;
+ $('otl').textContent=(now.getMonth()+1)+'월 초과근무';
+ $('ott').replaceChildren(String(h),el('small','','시간 '+m+'분'));
+ $('otn').textContent=C.ot?'다음 1시간까지 '+(60-m)+'분':'아직 옮기지 않았어요';if(!C.ot)$('ott').replaceChildren('–');
+ const open=o.list.filter(e=>e.d===ymd(now)&&e.s&&!e.e&&e.m==null).pop(),g=$('goal');
+ if(open){const r=OT.goal(o,open);g.hidden=false;g.replaceChildren(document.createTextNode('오늘 '+open.s+' 기록 중이에요. '),el('b','',(r.next?'내일 ':'')+r.at),document.createTextNode('까지 일하면 '+r.hours+'시간을 채워요'+(r.off?' (휴일은 일한 시간 전부)':'')+'.'))}else g.hidden=true;
+ // 오늘 일정
+ const items=(C.items||[]).filter(q=>q&&q.time);
+ const at=(q,d)=>{const[a,b]=q.time.split(':');const x=new Date(d);x.setHours(+a||0,+b||0,0,0);return+x};
+ const td=items.filter(q=>onDay(q,now)).map(q=>({...q,t:at(q,now)})).sort((a,b)=>a.t-b.t);
+ const nx=td.find(q=>q.t>nowMs),L=$('tdl');L.replaceChildren();
+ $('tdn').textContent=td.length?td.length+'개':'';
+ if(!td.length)L.append(el('p','empty',C.items?'오늘은 정해 둔 일정이 없어요':'일정은 아직 옮기지 않았어요'));
+ for(const q of td){const r=el('div','row'+(q.t<=nowMs?' past':'')+(q===nx?' next':''));r.append(el('time','',q.time),el('span','',q.name||'일정'));let left='';if(q===nx){const mm=Math.ceil((q.t-nowMs)/6e4);left=(mm>=60?Math.floor(mm/60)+'시간 ':'')+(mm%60?mm%60+'분':'')+' 남음'}else if(q.t<=nowMs)left='지남';r.append(el('em','',left));L.append(r)}
+
+ // 메모
+ const M=$('mml');M.replaceChildren();const ms=[...(C.memos||[])].filter(x=>x&&(String(x.text||'').trim()||x.img||x.top)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0));
+ $('mmn').textContent=ms.length?ms.length+'개':'';
+ if(!ms.length)M.append(el('p','empty',C.memos?'PC 갈비에 적어 둔 메모가 없어요':'메모는 아직 옮기지 않았어요'));
+ for(const x of ms){const b=el('div','memo'+(x.pin?' pin':''));if(x.top||x.pin||x.read){const h=el('h3');if(x.pin)h.append(el('span','tag','고정'));if(x.read)h.append('일정표 캡처 ');if(x.top)h.append(String(x.top));b.append(h)}
+  if(typeof x.img==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(x.img)){const im=el('img');im.alt='화면 캡처';im.src=x.img;b.append(im)}else if(x.read)b.append(...plan(x.read));else if(x.img)b.append(el('p','empty','[화면 캡처]'));
+  const txt=String(x.text||'');if(x.check){txt.split('\n').forEach((line,i)=>{if(!line.trim())return;const dn=(x.done||[]).includes(i);b.append(el('span','ck'+(dn?' done':''),(dn?'☑ ':'☐ ')+line))})}else if(txt.trim())b.append(el('div','',txt));
+  const born=+String(x.id||'').slice(1)||x.at;if(born>1e12)b.append(el('small','',when(born)+' 작성'));M.append(b)}
+ // 이번 달 초과근무 내역
+ const OL=$('otlst');OL.replaceChildren();const mine=o.list.filter(e=>e.d.startsWith(ym)).sort((a,b)=>b.d.localeCompare(a.d)||String(b.s||'').localeCompare(String(a.s||'')));
+ $('otc').textContent=mine.length?mine.length+'건':'';
+ if(o.base?.[ym]){const r=el('div','ot');r.append(el('b','','이전 합계'),el('em','','직접 넣은 시간'),el('span','',dur(o.base[ym])));OL.append(r)}
+ if(!mine.length&&!o.base?.[ym])OL.append(el('p','empty',C.ot?'이번 달 기록이 아직 없어요':'초과근무는 아직 옮기지 않았어요'));
+ for(const e of mine){const d=new Date(e.d+'T12:00'),r=el('div','ot');const range=e.s&&e.e?e.s+'–'+e.e:e.m!=null?'직접 입력':e.s?e.s+'– 기록 중':'';r.append(el('b','',(d.getMonth()+1)+'/'+d.getDate()+' '+W[d.getDay()]),el('em','',range+(OT.off(e.d,e.hol)?' · 휴일':'')),el('span','',e.s&&!e.e&&e.m==null?'–':dur(OT.worked(e))));OL.append(r)}
+ setSync(when(SAVED)+'에 옮긴 내용이에요');
+}
+setInterval(render,30e3);
+
+// PC 갈비 화면의 QR을 사진으로 찍어 읽는다. 사진과 기록은 이 기기 안에서만 쓴다
+const KEY='galbi-phone',AB='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+const un45=s=>{const o=[];for(let i=0;i<s.length;i+=3){const v=[...s.slice(i,i+3)].map(c=>AB.indexOf(c));if(v.includes(-1)||v.length<2)throw Error('bad');const n=v[0]+v[1]*45+(v[2]||0)*2025;if(v.length===3){if(n>65535)throw Error('bad');o.push(n>>8,n&255)}else{if(n>255)throw Error('bad');o.push(n)}}return new Uint8Array(o)};
+async function unpack(t){if(!t.startsWith('GALBI1:'))throw Error('other');const j=JSON.parse(new TextDecoder().decode(fflate.inflateSync(un45(t.slice(7)))));if(!j||typeof j.cfg!=='object'||!(j.savedAt>0))throw Error('bad');return j}
+// 카메라로 링크를 찍어 열면 # 뒤에 데이터가 실려 온다. 그 데이터를 읽는다
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const fromHash=()=>{let h='';try{h=decodeURIComponent(location.hash||'')}catch{h=location.hash||''}if(h[0]==='#')h=h.slice(1);if(h[0]!=='g'||h.length<8)return null;try{const j=JSON.parse(new TextDecoder().decode(fflate.inflateSync(unb64u(h.slice(1)))));if(!j||typeof j.cfg!=='object'||!(j.savedAt>0))return null;return j}catch{return null}};
+const applyJ=j=>{take(j,true);try{localStorage.setItem(KEY,JSON.stringify({savedAt:SAVED,cfg:CFG}))}catch{}};
+// 두 번째 판독기는 첫 번째가 못 읽을 때만 불러온다
+let zx;const loadZx=()=>zx??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='zxing.js';e.onload=()=>ok(ZXing);e.onerror=()=>{zx=null;no(Error('zxing'))};document.head.append(e)});
+const readB=(Z,d,w,h)=>{const g=new Uint8ClampedArray(w*h);for(let i=0;i<g.length;i++)g[i]=(d[i*4]*306+d[i*4+1]*601+d[i*4+2]*117)>>10;for(const B of['HybridBinarizer','GlobalHistogramBinarizer'])try{return new Z.QRCodeReader().decode(new Z.BinaryBitmap(new Z[B](new Z.RGBLuminanceSource(g,w,h))),new Map([[Z.DecodeHintType.TRY_HARDER,true]])).getText()}catch{}return null};
+// 사진 크기와 자를 범위를 바꿔 가며 QR을 찾는다. 범위: [긴 변 크기, 자를 비율, 가로 위치, 세로 위치]
+const TRY=[[1000,.75,.5,.5],[1000,1,.5,.5],[1900,1,.5,.5],[1200,.75,.5,.5],[1500,1,.5,.5],[800,.75,.5,.5],[1500,.75,.5,.5],[1200,1,.5,.5],[1900,.75,.5,.5],[700,1,.5,.5],[1200,.55,.5,.5],[800,.55,.5,.5],[1000,.6,.5,0],[1000,.6,.5,1],[1000,.6,0,.5],[1000,.6,1,.5]];
+async function scan(file){const url=URL.createObjectURL(file),im=new Image();try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(Error('open'));im.src=url});const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),out={t:null,size:W+'×'+H};
+ const shot=([z,p,a,b])=>{const w=W*p,h=H*p,k=Math.min(3,z/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,(W-w)*a,(H-h)*b,w,h,0,0,c.width,c.height);return x.getImageData(0,0,c.width,c.height).data};
+ // 갈비 QR이 아닌 다른 코드가 함께 찍혔으면 계속 찾는다
+ const hit=t=>{if(t){out.t=t;return t.startsWith('GALBI1:')}};
+ for(const q of TRY){if(hit(jsQR(shot(q),c.width,c.height,{inversionAttempts:'attemptBoth'})?.data))return out;await new Promise(f=>setTimeout(f))}
+ let Z=null;try{Z=await loadZx()}catch{}if(Z)for(const q of TRY){if(hit(readB(Z,shot(q),c.width,c.height)))return out;await new Promise(f=>setTimeout(f))}return out}finally{URL.revokeObjectURL(url)}}
+// 이번에 옮기지 않은 항목은 전에 받은 것을 그대로 둔다
+function take(j,keep){const old=REAL&&CFG||{};REAL=true;showDemo(false);CFG={...(keep?old:{}),...j.cfg};SAVED=j.savedAt;setState(null);render();$('wipe').hidden=false}
+const start=()=>{setSync('아직 옮겨 온 기록이 없어요');setState('PC 갈비에서 옮겨 오세요',null,[['PC 갈비 첫 화면에서 휴대폰 모양 단추를 눌러요.'],['폰 카메라로 QR을 찍어 뜨는 링크를 누르면 바로 열려요. 또는 여기서 ',{c:'QR 찍기'},'를 눌러 사진을 골라도 돼요.']],['예시 기록으로 보기',()=>showDemo(true)])};
+$('cam').onchange=async()=>{const f=$('cam').files[0];if(!f)return;setSync('QR을 읽는 중이에요');const back=()=>REAL?render():setSync(DEMO?'':'아직 옮겨 온 기록이 없어요'),no=(a,b)=>{back();const d=DEMO;DEMO=false;setState(a,[b]);DEMO=d;$('state').scrollIntoView({block:'center'})};
+ let t,o;try{o=await scan(f);t=o.t}catch(e){return no('사진을 열지 못했어요','화면을 다시 연 뒤 한 번 더 골라 주세요. (이유: '+String(e?.message||e).slice(0,80)+', '+(f.type||'종류 모름')+', '+Math.round(f.size/1024)+'KB)')}finally{$('cam').value=''}
+ if(!t)return no('QR을 찾지 못했어요','네 귀퉁이까지 QR 전체가 나와야 해요. 가까이에서, 화면과 나란히 다시 찍어 주세요. (사진 '+o.size+')');
+ try{const j=await unpack(t);take(j,true);try{localStorage.setItem(KEY,JSON.stringify({savedAt:SAVED,cfg:CFG}))}catch{}}catch(e){no(e.message==='other'?'갈비 QR이 아니에요':'QR 내용을 읽지 못했어요','PC 갈비의 폰으로 옮기기에서 나온 QR을 찍어 주세요. (이유: '+String(e.message).slice(0,80)+')')}};
+$('demo').onclick=()=>showDemo(!DEMO);
+$('wipe').onclick=()=>{const b=$('wipe');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 지워요';setTimeout(()=>{delete b.dataset.sure;b.textContent='이 폰에 남은 기록 지우기'},3000);return}try{localStorage.removeItem(KEY)}catch{}REAL=false;CFG=null;b.hidden=true;clearView();$('demo').hidden=false;start()};
+// 링크로 열렸으면 그 데이터를 먼저 쓰고, 아니면 저장된 것, 그것도 없으면 안내
+{const h=fromHash();if(h)applyJ(h);else{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o?.cfg&&o.savedAt)take(o);else start()}}
+addEventListener('hashchange',()=>{const h=fromHash();if(h)applyJ(h)});
+}
+</script>
+</body></html>
