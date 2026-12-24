@@ -12,7 +12,7 @@ header{background:linear-gradient(160deg,#152a40,#24496a 55%,#2f6f86);color:#fff
 header svg.gull{position:absolute;right:-8px;bottom:34px;width:112px;opacity:.95}
 .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;opacity:.9}
 h1{margin:14px 0 2px;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
-#sync{font-size:13px;opacity:.85;margin:6px 0 0;max-width:62%}
+#sync{font-size:12px;opacity:.8;margin:5px 0 0;max-width:62%}#today{font-size:22px;margin:8px 0 2px;opacity:.9;font-weight:600}#next{position:relative;z-index:1;margin:14px 0 2px;max-width:70%}#next .nl{display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:4px}#next .nn{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;word-break:keep-all}#next .nt{font-size:21px;font-weight:700;margin-left:8px;opacity:.95}#next .nr{display:block;margin-top:6px;font-size:22px;font-weight:800;color:#ffd79a}#next.none .nn{font-size:22px;font-weight:700;opacity:.9}#next.none .nr{display:none}
 #sync button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:999px;font:inherit;font-size:13px;padding:4px 10px;margin-left:6px;cursor:pointer;min-height:30px}
 main{max-width:640px;margin:-56px auto 0;padding:0 14px 40px;position:relative}
 .figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;margin-bottom:12px}
@@ -60,6 +60,7 @@ button:focus-visible{outline:3px solid #ffc56e;outline-offset:2px}
 <header>
 <h1 id="today">오늘</h1>
 <p id="sync">아직 옮겨 온 기록이 없어요 <button id="demo" type="button">예시 보기</button></p>
+<div id="next" class="next" hidden></div>
 <svg class="gull" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#3a2036" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><g fill="none" stroke="#e8842c" stroke-width="6"><path d="M88 160v28h13"/><path d="M110 160v28h13"/></g><path fill="#5d5a72" d="M52 128 12 142l14 6-8 9 44-6z"/><path fill="#fff" d="M70 58C70 22 134 18 138 58c2 22 12 40 10 66-3 34-34 42-58 40-32-2-48-24-38-50 6-16 18-30 18-56z"/><path fill="#ffb52e" d="M134 56q30 2 34 14-2 7-10 5-14 2-26-3z"/><circle cx="118" cy="52" r="5" fill="#3a2036" stroke="none"/><circle cx="120" cy="50" r="1.7" fill="#fff" stroke="none"/><ellipse cx="110" cy="68" rx="7" ry="4" fill="#f7a99b" stroke="none"/><path fill="#fff" d="M88 88l28 6 24-8-4 12-20 0-26 1z"/><path fill="#2a6fb0" d="M111 95h12l-3 9 7 30-10 11-9-11 6-30z"/><path fill="#9aa3b8" d="M88 100c-26 0-44 18-52 44 18 6 48 0 60-24 4-10 0-20-8-20z"/></g></svg>
 </header>
 <main>
@@ -124,7 +125,7 @@ function sampleCfg(){const n=new Date(),T=ymd(n),y=n.getFullYear(),mo=n.getMonth
   memos:[{id:id(3),top:'오늘 할 일',text:'드론 배터리 충전\n촬영 동선 확인\n자막 초안 보내기',check:true,done:[0],pin:true},{id:id(26),text:'다음 주 촬영 장비 목록 정리하기'},{id:id(50),top:'회의 일정표',text:'',img:true}]}}
 function showDemo(on){DEMO=on&&!REAL;$('demoTag').hidden=!DEMO;$('demo').textContent=DEMO?'예시 끄기':'예시 보기';$('demo').hidden=REAL;
  if(DEMO){CFG=sampleCfg();SAVED=Date.now();$('state').hidden=true;render()}else if(!REAL){CFG=null;clearView();start()}}
-function clearView(){for(const k of['lv','ott'])$(k).replaceChildren('–');for(const k of['lvn','otn','tdn','mmn','otc'])$(k).textContent='';$('goal').hidden=true;for(const k of['tdl','mml','otlst'])$(k).replaceChildren(el('p','empty','QR을 찍으면 보여요'))}
+function clearView(){const N=$('next');if(N){N.hidden=true;N.replaceChildren()}for(const k of['lv','ott'])$(k).replaceChildren('–');for(const k of['lvn','otn','tdn','mmn','otc'])$(k).textContent='';$('goal').hidden=true;for(const k of['tdl','mml','otlst'])$(k).replaceChildren(el('p','empty','QR을 찍으면 보여요'))}
 function render(){if(!CFG)return;today();const C=CFG,now=new Date(),nowMs=+now,ym=ymd(now).slice(0,7);
  // 연차: 해가 바뀌었으면 PC처럼 정해 둔 개수로 다시 시작
  let lv=C.leave,lvNote='';const y=now.getFullYear();
@@ -144,6 +145,8 @@ function render(){if(!CFG)return;today();const C=CFG,now=new Date(),nowMs=+now,y
  const at=(q,d)=>{const[a,b]=q.time.split(':');const x=new Date(d);x.setHours(+a||0,+b||0,0,0);return+x};
  const td=items.filter(q=>onDay(q,now)).map(q=>({...q,t:at(q,now)})).sort((a,b)=>a.t-b.t);
  const nx=td.find(q=>q.t>nowMs),L=$('tdl');L.replaceChildren();
+ // 맨 위 '다음 일정' 큰 표기 (점심·퇴근 포함, 가장 가까운 하나)
+ {const N=$('next');N.hidden=false;N.className='next';if(nx){const mm=Math.ceil((nx.t-nowMs)/6e4),rt=(mm>=60?Math.floor(mm/60)+'시간 ':'')+(mm%60||mm<60?mm%60+'분':'')+' 남음';N.replaceChildren(el('span','nl','다음 일정'),Object.assign(document.createElement('b'),{className:'nn',textContent:nx.name||'일정'}),el('span','nt',nx.time),el('span','nr',rt))}else{N.className='next none';N.replaceChildren(el('span','nl','다음 일정'),el('b','nn','오늘 남은 일정이 없어요'))}}
  $('tdn').textContent=td.length?td.length+'개':'';
  if(!td.length)L.append(el('p','empty',C.items?'오늘은 정해 둔 일정이 없어요':'일정은 아직 옮기지 않았어요'));
  for(const q of td){const r=el('div','row'+(q.t<=nowMs?' past':'')+(q===nx?' next':''));r.append(el('time','',q.time),el('span','',q.name||'일정'));let left='';if(q===nx){const mm=Math.ceil((q.t-nowMs)/6e4);left=(mm>=60?Math.floor(mm/60)+'시간 ':'')+(mm%60?mm%60+'분':'')+' 남음'}else if(q.t<=nowMs)left='지남';r.append(el('em','',left));L.append(r)}
@@ -169,7 +172,9 @@ setInterval(render,30e3);
 // PC 갈비 화면의 QR을 사진으로 찍어 읽는다. 사진과 기록은 이 기기 안에서만 쓴다
 const KEY='galbi-phone',AB='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
 const un45=s=>{const o=[];for(let i=0;i<s.length;i+=3){const v=[...s.slice(i,i+3)].map(c=>AB.indexOf(c));if(v.includes(-1)||v.length<2)throw Error('bad');const n=v[0]+v[1]*45+(v[2]||0)*2025;if(v.length===3){if(n>65535)throw Error('bad');o.push(n>>8,n&255)}else{if(n>255)throw Error('bad');o.push(n)}}return new Uint8Array(o)};
-async function unpack(t){if(!t.startsWith('GALBI1:'))throw Error('other');const j=JSON.parse(new TextDecoder().decode(fflate.inflateSync(un45(t.slice(7)))));if(!j||typeof j.cfg!=='object'||!(j.savedAt>0))throw Error('bad');return j}
+// 예전 QR(GALBI1:)과 지금 QR(주소 뒤 #g)을 모두 읽는다
+const isG=t=>/^GALBI1:|^https:\/\/[^#]+#g[\w-]{8,}$/.test(t);
+async function unpack(t){if(!isG(t))throw Error('other');const j=JSON.parse(new TextDecoder().decode(fflate.inflateSync(t.startsWith('GALBI1:')?un45(t.slice(7)):unb64u(t.slice(t.indexOf('#g')+2)))));if(!j||typeof j.cfg!=='object'||!(j.savedAt>0))throw Error('bad');return j}
 // 카메라로 링크를 찍어 열면 # 뒤에 데이터가 실려 온다. 그 데이터를 읽는다
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const fromHash=()=>{let h='';try{h=decodeURIComponent(location.hash||'')}catch{h=location.hash||''}if(h[0]==='#')h=h.slice(1);if(h[0]!=='g'||h.length<8)return null;try{const j=JSON.parse(new TextDecoder().decode(fflate.inflateSync(unb64u(h.slice(1)))));if(!j||typeof j.cfg!=='object'||!(j.savedAt>0))return null;return j}catch{return null}};
@@ -182,7 +187,7 @@ const TRY=[[1000,.75,.5,.5],[1000,1,.5,.5],[1900,1,.5,.5],[1200,.75,.5,.5],[1500
 async function scan(file){const url=URL.createObjectURL(file),im=new Image();try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(Error('open'));im.src=url});const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),out={t:null,size:W+'×'+H};
  const shot=([z,p,a,b])=>{const w=W*p,h=H*p,k=Math.min(3,z/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,(W-w)*a,(H-h)*b,w,h,0,0,c.width,c.height);return x.getImageData(0,0,c.width,c.height).data};
  // 갈비 QR이 아닌 다른 코드가 함께 찍혔으면 계속 찾는다
- const hit=t=>{if(t){out.t=t;return t.startsWith('GALBI1:')}};
+ const hit=t=>{if(t){out.t=t;return isG(t)}};
  for(const q of TRY){if(hit(jsQR(shot(q),c.width,c.height,{inversionAttempts:'attemptBoth'})?.data))return out;await new Promise(f=>setTimeout(f))}
  let Z=null;try{Z=await loadZx()}catch{}if(Z)for(const q of TRY){if(hit(readB(Z,shot(q),c.width,c.height)))return out;await new Promise(f=>setTimeout(f))}return out}finally{URL.revokeObjectURL(url)}}
 // 이번에 옮기지 않은 항목은 전에 받은 것을 그대로 둔다
@@ -197,6 +202,7 @@ $('wipe').onclick=()=>{const b=$('wipe');if(!b.dataset.sure){b.dataset.sure=1;b.
 // 링크로 열렸으면 그 데이터를 먼저 쓰고, 아니면 저장된 것, 그것도 없으면 안내
 {const h=fromHash();if(h)applyJ(h);else{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o?.cfg&&o.savedAt)take(o);else start()}}
 addEventListener('hashchange',()=>{const h=fromHash();if(h)applyJ(h)});
+setInterval(()=>{if(REAL&&CFG)render()},6e4);
 }
 </script>
 </body></html>
