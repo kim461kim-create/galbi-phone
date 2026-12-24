@@ -16,7 +16,7 @@ header svg.gull{position:absolute;right:-4px;bottom:52px;width:104px;opacity:.95
 #sync{font-size:12px;opacity:.8;margin:6px 0 0}
 #sl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}#off{flex:none;margin:0;font-size:12px;opacity:.9;white-space:nowrap;font-variant-numeric:tabular-nums}#off b{font-weight:600;margin-left:4px}#next .nn span{display:inline-block}
 #bar{display:flex;gap:3px;height:3px;margin:10px 0 0}#bar i{height:100%;border-radius:2px;--p:0%;background:linear-gradient(90deg,#fff var(--p),#ffffff47 var(--p))}#bar i:nth-child(2){background:linear-gradient(90deg,#ffd77e var(--p),#ffd77e59 var(--p))}
-#next{position:relative;z-index:1;margin:16px 0 4px;max-width:calc(100% - 96px);min-height:92px}#next .nl{display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:4px}#next .nn{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2}#next .nn.long{font-size:21px}#next .nt{font-size:20px;font-weight:600;margin-left:8px;opacity:.95;white-space:nowrap}#next .nr{display:block;margin-top:5px;font-size:22px;font-weight:700;color:#ffd77e;font-variant-numeric:tabular-nums}#next.none .nn{font-size:20px;font-weight:600;opacity:.9}
+#next{position:relative;z-index:1;margin:16px 0 4px;max-width:calc(100% - 96px);min-height:92px}#next .nl{display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:4px}#next .nn{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2}#next .nn.long{font-size:21px}#next .nt{font-size:20px;font-weight:600;opacity:.95;white-space:nowrap}#next .nn{margin-right:8px}#next .nr{display:block;margin-top:5px;font-size:22px;font-weight:700;color:#ffd77e;font-variant-numeric:tabular-nums}#next.none .nn{font-size:20px;font-weight:600;opacity:.9}
 #sync button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:999px;font:inherit;font-size:13px;padding:4px 10px;margin-left:6px;cursor:pointer;min-height:30px}
 main{max-width:640px;margin:-56px auto 0;padding:0 14px 40px;position:relative}
 .figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;margin-bottom:12px}
@@ -36,8 +36,7 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .row.next{background:var(--hl);border-radius:12px;padding:0 10px;margin:2px -10px;border-top-color:transparent}
 .day{font-size:13px;font-weight:700;color:var(--acc);margin:10px 0 2px}
 .empty{color:var(--sub);font-size:15px;margin:4px 0}
-.goal{background:var(--hl);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 12px}
-.goal b{font-size:20px}
+.goal{display:flex;align-items:center;gap:9px;min-height:54px;margin:0 0 12px;padding:0 16px;border-radius:18px;background:var(--card);font-size:15px;font-weight:600;white-space:nowrap}.goal i{flex:none;width:9px;height:9px;border-radius:50%;background:#2f7fc4;animation:olv 2s ease-in-out infinite}.goal span{font-size:14px;font-weight:400;color:var(--sub)}.goal b{margin-left:auto;font-size:18px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-.01em}@keyframes olv{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.goal i{animation:none}}@media(max-width:350px){.goal{gap:7px;padding:0 12px;font-size:14px}.goal span{font-size:13px}.goal b{font-size:16px}}
 .memo{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
 .memo.pin{border-color:var(--acc)}
 .memo h3{margin:0 0 4px;font-size:15px}
@@ -45,8 +44,8 @@ h2 small{font-size:13px;color:var(--sub);font-weight:500}
 .memo img{display:block;max-width:100%;max-height:220px;border-radius:8px;margin:6px 0}
 .memo .ck{display:block}.memo .ck.done{color:var(--sub);text-decoration:line-through}
 .tag{font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-.ot{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;min-height:40px;align-items:center;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
-.ot:first-of-type{border-top:0}.ot b{font-weight:600}.ot em{font-style:normal;color:var(--sub);font-size:13px}
+.ot{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;min-height:52px;align-items:center;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.ot:first-of-type{border-top:0}.ot b{font-weight:500;font-size:14px;color:var(--sub)}.ot em{font-style:normal;color:var(--sub);font-size:13px}.ot strong{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}.ot strong i{font-style:normal;font-weight:400;color:var(--sub);margin:0 5px}.ot strong+em{margin-left:6px}.ot>span:last-child{font-weight:600;color:var(--acc);white-space:nowrap}
 #state{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;font-size:15px}
 #state[hidden],[hidden]{display:none!important}
 .demotag{background:#ffe48a;color:#3a2a00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;margin:0 0 12px;box-shadow:0 8px 24px #0f22362a}
@@ -103,7 +102,11 @@ return{off,gross,worked,total,goal,plan}})();
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const W='일월화수목금토';
-const onDay=(q,d)=>q.rep==='date'?q.date===ymd(d):q.rep==='week'?(q.days||[1,2,3,4,5]).includes(d.getDay()):q.rep==='month'?d.getDate()===Math.min(q.mday,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()):true;
+// 평일에 쉬는 공휴일(대체공휴일 포함, 월일). 임시공휴일과 선거일은 들어 있지 않다
+const HOL={"2026":"0101 0216 0217 0218 0302 0501 0505 0525 0717 0817 0924 0925 1005 1009 1225","2027":"0101 0208 0209 0301 0503 0505 0513 0719 0816 0914 0915 0916 1004 1011 1227","2028":"0126 0127 0128 0301 0501 0502 0505 0606 0717 0815 1002 1003 1004 1005 1009 1225","2029":"0101 0212 0213 0214 0301 0501 0507 0521 0606 0717 0815 0921 0924 1003 1009 1225","2030":"0101 0204 0205 0301 0501 0506 0509 0606 0717 0815 0911 0912 0913 1003 1009 1225","2031":"0101 0122 0123 0124 0303 0501 0505 0528 0606 0717 0815 0930 1001 1002 1003 1009 1225","2032":"0101 0210 0211 0212 0301 0503 0505 0517 0719 0816 0920 0921 1004 1011 1227","2033":"0131 0201 0202 0301 0502 0505 0506 0606 0718 0815 0907 0908 0909 1003 1010 1226","2034":"0220 0221 0301 0501 0505 0525 0606 0717 0815 0926 0927 0928 1003 1009 1225","2035":"0101 0207 0208 0209 0301 0501 0507 0515 0606 0717 0815 0917 0918 1003 1009 1225"};
+const rest=d=>[0,6].includes(d.getDay())||(HOL[d.getFullYear()]||'').split(' ').includes(p2(d.getMonth()+1)+p2(d.getDate()));
+// 점심과 퇴근은 쉬는 날에 나오지 않는다. 휴일에 잡힌 다른 일정은 그대로 나온다
+const onDay=(q,d)=>(q.id==='lunch'||q.id==='off')&&rest(d)?false:q.rep==='date'?q.date===ymd(d):q.rep==='week'?(q.days||[1,2,3,4,5]).includes(d.getDay()):q.rep==='month'?d.getDate()===Math.min(q.mday,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()):true;
 const daily=q=>{const s=new Set(q.days||[1,2,3,4,5]);return [1,2,3,4,5].every(x=>s.has(x))};
 const dur=n=>n<=0?'0분':[n>59&&Math.floor(n/60)+'시간',n%60&&n%60+'분'].filter(Boolean).join(' ');
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
@@ -115,16 +118,17 @@ const setState=(title,lines,list,btn)=>{const s=$('state');s.replaceChildren();i
 const setSync=t=>{$('sync').firstChild.textContent=(DEMO?'예시 기록으로 보는 중이에요':t)+' '};
 
 function today(){const d=new Date();$('today').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]+'요일'}
-let CFG=null,SAVED=0,NXT=0;
+let CFG=null,SAVED=0,NXT=0,OTS=0;
+function elapsed(){const E=$('els');if(!E||!OTS)return;const s=Math.max(0,Math.floor((Date.now()-OTS)/1e3)),h=Math.floor(s/3600);E.textContent=(h?h+'시간 ':'')+(s>59?h?p2(Math.floor(s%3600/60))+'분 ':Math.floor(s/60)+'분 ':'')+(s>59?p2(s%60):s)+'초'}
 // 다음 일정까지 남은 시간(초까지)
 const leftS=ms=>{const s=Math.max(0,Math.ceil((ms-Date.now())/1e3)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+'시간 ':'')+(h||m?m+'분 ':'')+s%60+'초 남음'};
 // 근무 막대: PC와 같다. 9시에 비어 있고 퇴근 시각에 가득 찬다. 노란 칸은 점심시간(1시간)
-function bar(d){const I=CFG?.items,f=(id,v)=>I?I.find(q=>q.id===id):{time:v},mm=q=>{const[h,m]=q.time.split(':');return+h*60+ +m},off=f('off','18:00'),lun=f('lunch','12:20'),A=540,Z=off?.time?mm(off):1080,B=$('bar');B.hidden=!CFG||Z<=A||!!off&&!onDay(off,d);if(B.hidden)return;
+function bar(d){const I=CFG?.items,f=(id,v)=>I?I.find(q=>q.id===id):{time:v},mm=q=>{const[h,m]=q.time.split(':');return+h*60+ +m},off=f('off','18:00'),lun=f('lunch','12:20'),A=540,Z=off?.time?mm(off):1080,B=$('bar');B.hidden=!CFG||rest(d)||Z<=A||!!off&&!onDay(off,d);if(B.hidden)return;
  const c=v=>Math.max(A,Math.min(Z,v)),l=lun?.time?c(mm(lun)):Z,e=lun?.time?c(l+60):Z,n=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;[[A,l],[l,e],[e,Z]].forEach(([a,b],i)=>{const g=B.children[i];g.hidden=b<=a;g.style.flex=`${Math.max(0,b-a)} 0 0`;g.style.setProperty('--p',Math.max(0,Math.min(100,(n-a)/(b-a||1)*100)).toFixed(2)+'%')});B.ariaLabel='근무 시간 '+Math.round(Math.max(0,Math.min(1,(n-A)/(Z-A)))*100)+'% 지남'}
 // 막대 위 오른쪽: 퇴근까지 남은 시간. 퇴근했거나 쉬는 날이면 숨긴다
 function offLeft(d){const q=CFG?.items?.find(q=>q.id==='off'&&q.time),E=$('off');let t=0;if(q&&onDay(q,d)){const[h,m]=q.time.split(':');t=new Date(d).setHours(+h,+m,0,0)}E.hidden=t<=+d;if(!E.hidden)E.lastChild.textContent=leftS(t)}
 // 1초마다: 시계, 막대, 남은 시간. 분이 바뀌거나 다음 일정 시각이 되면 전체를 다시 그린다
-let MIN=-1;const tick=()=>{const d=new Date();$('clk').replaceChildren(p2(d.getHours())+':'+p2(d.getMinutes()),el('small','',p2(d.getSeconds())));bar(d);offLeft(d);if(d.getMinutes()!==MIN||NXT&&+d>=NXT){MIN=d.getMinutes();today();render()}const r=$('next').querySelector('.nr');if(r&&NXT)r.textContent=leftS(NXT)};
+let MIN=-1;const tick=()=>{const d=new Date();$('clk').replaceChildren(p2(d.getHours())+':'+p2(d.getMinutes()),el('small','',p2(d.getSeconds())));bar(d);offLeft(d);if(d.getMinutes()!==MIN||NXT&&+d>=NXT){MIN=d.getMinutes();today();render()}const r=$('next').querySelector('.nr');if(r&&NXT)r.textContent=leftS(NXT);elapsed()};
 
 // 예시 기록: 화면 모양을 보여 주기 위한 지어낸 값. QR을 찍으면 진짜 기록으로 바뀐다
 function sampleOT(n,T){const y=n.getFullYear(),mo=n.getMonth(),L=[];const wk=[],we=[];for(let d=n.getDate()-1;d>=1&&(wk.length<2||we.length<1);d--){const x=new Date(y,mo,d),s=ymd(x);if([0,6].includes(x.getDay())){if(!we.length)we.push(s)}else if(wk.length<2)wk.push(s)}
@@ -152,15 +156,17 @@ function render(){if(!CFG)return;today();const C=CFG,now=new Date(),nowMs=+now,y
  $('otl').textContent=(now.getMonth()+1)+'월 초과근무';
  $('ott').replaceChildren(String(h),el('small','','시간 '+m+'분'));
  $('otn').textContent=C.ot?'다음 1시간까지 '+(60-m)+'분':'아직 옮기지 않았어요';if(!C.ot)$('ott').replaceChildren('–');
- const open=o.list.filter(e=>e.d===ymd(now)&&e.s&&!e.e&&e.m==null).pop(),g=$('goal');
- if(open){const r=OT.goal(o,open);g.hidden=false;g.replaceChildren(document.createTextNode('오늘 '+open.s+' 기록 중이에요. '),el('b','',(r.next?'내일 ':'')+r.at),document.createTextNode('까지 일하면 '+r.hours+'시간을 채워요'+(r.off?' (휴일은 일한 시간 전부)':'')+'.'))}else g.hidden=true;
+ // 기록 중인 초과근무: 시작 시각과 경과 시간. 자정을 넘겨도 하루 안이면 이어서 센다
+ const from=e=>+new Date(e.d+'T'+e.s),open=o.list.filter(e=>e.s&&!e.e&&e.m==null&&from(e)<=nowMs&&nowMs-from(e)<864e5).sort((a,b)=>from(a)-from(b)).pop(),g=$('goal');OTS=open?from(open):0;g.hidden=!open;
+ if(open){const due=r=>+new Date(open.d+'T'+r.at)+(r.next?864e5:0);let r=OT.goal(o,open);for(let k=1;k<24&&due(r)<=nowMs;k++)r=OT.goal(o,open,k); // 이미 채운 시간은 건너뛴다
+ const E=el('b');E.id='els';g.replaceChildren(el('i'),'초과근무 중',el('span','',open.s+' 시작'),E);$('otn').textContent=(r.next&&open.d===ymd(now)?'내일 ':'')+r.at+'에 '+r.hours+'시간';elapsed()}
  // 오늘 일정
  const items=(C.items||[]).filter(q=>q&&q.time);
  const at=(q,d)=>{const[a,b]=q.time.split(':');const x=new Date(d);x.setHours(+a||0,+b||0,0,0);return+x};
  const td=items.filter(q=>onDay(q,now)).map(q=>({...q,t:at(q,now)})).sort((a,b)=>a.t-b.t);
  const nx=td.find(q=>q.t>nowMs),L=$('tdl');L.replaceChildren();
  // 맨 위 '다음 일정' 큰 표기 (점심·퇴근 포함, 가장 가까운 하나)
- {const N=$('next'),lb=el('span','nl','다음 일정');N.hidden=false;NXT=nx?nx.t:0;N.className=nx?'next':'next none';if(nx){const nm=nx.name||'일정',nb=el('b','nn'+(nm.length>9?' long':'')),pt=nm.match(/^(.+?)(\([^()]*\))$/);if(pt)nb.append(pt[1],el('span','',pt[2]));else nb.append(nm);N.replaceChildren(lb,nb,el('span','nt',nx.time),el('span','nr',leftS(NXT)))}else N.replaceChildren(lb,el('b','nn',C.items?'오늘 남은 일정이 없어요':'일정은 아직 옮기지 않았어요'))}
+ {const N=$('next'),lb=el('span','nl','다음 일정');N.hidden=false;NXT=nx?nx.t:0;N.className=nx?'next':'next none';if(nx){const nm=nx.name||'일정',nb=el('b','nn'+(nm.length>9?' long':'')),pt=nm.match(/^(.+?)(\([^()]*\))$/);if(pt)nb.append(pt[1],el('span','',pt[2]));else nb.append(nm);N.replaceChildren(lb,nb,el('span','nt',nx.time),el('span','nr',leftS(NXT)))}else N.replaceChildren(lb,el('b','nn',C.items?rest(now)&&!td.length?'오늘은 쉬는 날이에요':'오늘 남은 일정이 없어요':'일정은 아직 옮기지 않았어요'))}
  $('tdn').textContent=td.length?td.length+'개':'';
  if(!td.length)L.append(el('p','empty',C.items?'오늘은 정해 둔 일정이 없어요':'일정은 아직 옮기지 않았어요'));
  for(const q of td){const r=el('div','row'+(q.t<=nowMs?' past':'')+(q===nx?' next':''));r.append(el('time','',q.time),el('span','',q.name||'일정'));let left='';if(q===nx){const mm=Math.ceil((q.t-nowMs)/6e4);left=(mm>=60?Math.floor(mm/60)+'시간 ':'')+(mm%60?mm%60+'분':'')+' 남음'}else if(q.t<=nowMs)left='지남';r.append(el('em','',left));L.append(r)}
@@ -172,7 +178,7 @@ function render(){if(!CFG)return;today();const C=CFG,now=new Date(),nowMs=+now,y
  $('otm').textContent=(now.getMonth()+1)+'월 초과근무 내역';$('otc').textContent=mine.length?mine.length+'건':'';
  if(o.base?.[ym]){const r=el('div','ot');r.append(el('b','','이전 합계'),el('em','','직접 넣은 시간'),el('span','',dur(o.base[ym])));OL.append(r)}
  if(!mine.length&&!o.base?.[ym])OL.append(el('p','empty',C.ot?'이번 달 기록이 아직 없어요':'초과근무는 아직 옮기지 않았어요'));
- for(const e of mine){const d=new Date(e.d+'T12:00'),r=el('div','ot');const range=e.s&&e.e?e.s+'–'+e.e:e.m!=null?'직접 입력':e.s?e.s+'– 기록 중':'';r.append(el('b','',(d.getMonth()+1)+'/'+d.getDate()+' '+W[d.getDay()]),el('em','',range+(OT.off(e.d,e.hol)?' · 휴일':'')),el('span','',e.s&&!e.e&&e.m==null?'–':dur(OT.worked(e))));OL.append(r)}
+ for(const e of mine){const d=new Date(e.d+'T12:00'),r=el('div','ot');const g=el('div'),hol=OT.off(e.d,e.hol)?'휴일':'';if(e.s){const t=el('strong');t.append(e.s,el('i','',e.e?'~':'부터'),e.e||'');g.append(t);const n=e.e?hol:[e.m==null&&'기록 중',hol].filter(Boolean).join(' · ');if(n)g.append(el('em','',n))}else g.append(el('em','',['직접 입력',hol].filter(Boolean).join(' · ')));r.append(el('b','',(d.getMonth()+1)+'/'+d.getDate()+' '+W[d.getDay()]),g,el('span','',e.s&&!e.e&&e.m==null?'':dur(OT.worked(e))));OL.append(r)}
  setSync(when(SAVED)+'에 옮긴 내용이에요');bar(now);offLeft(now);
 }
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){MIN=-1;tick()}});
